@@ -19,6 +19,18 @@ jobs:
         run: |
           pip install pytest pytest-cov
 
-      - name: Run tests
+      - name: Run tests with coverage
         run: |
-          python -m pytest
+          python -m pytest tests/ -v --cov=src --cov-report=term-missing --cov-report=html
+
+      - name: Upload coverage HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:s
+          name: coverage-report
+          path: htmlcov/
+
+      - name: Coverage summary
+        run: |
+          echo "## Coverage Summary" >> $GITHUB_STEP_SUMMARY
+          python -m coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
